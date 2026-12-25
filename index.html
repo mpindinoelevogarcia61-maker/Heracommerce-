@@ -1,191 +1,117 @@
 <!DOCTYPE html>
 <html lang="pt-AO">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>HeraCommerce</title>
-  <style>
-    :root {
-      --text-color: #111827;
-      --accent: #fa6338;
-      --bg: #f5f5f7;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: var(--text-color);
-      background: var(--bg);
-      padding-bottom: 75px;
-      line-height: 1.4;
-    }
-    .hidden { display: none !important; }
-    .container { max-width: 600px; margin: 0 auto; width: 100%; }
-    
-    /* CABEÇALHO ESTILO SHEIN */
-    header {
-      position: sticky; top: 0; z-index: 40;
-      background: #fff; border-bottom: 1px solid #e5e7eb;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-    }
-    .header-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 14px; height: 56px; gap: 8px;
-    }
-    .brand { display: flex; align-items: center; gap: 8px; cursor: pointer; overflow: hidden; }
-    .brand img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1px solid #ddd; }
-    .brand span { font-size: 19px; font-weight: 900; letter-spacing: -0.5px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    
-    .header-actions { display: flex; align-items: center; gap: 10px; }
-    .btn-pill {
-      background: #111827; color: #fff; border: none;
-      padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    .icon-btn {
-      position: relative; background: none; border: none; font-size: 20px;
-      padding: 6px; cursor: pointer; color: var(--text-color);
-    }
-    .badge {
-      position: absolute; top: 0; right: 0; background: var(--accent); color: #fff;
-      font-size: 10px; font-weight: 800; min-width: 17px; height: 17px;
-      border-radius: 99px; display: flex; align-items: center; justify-content: center; padding: 0 4px;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>HeraCommerce</title>
+<style>
+:root{--txt:#111827;--acc:#fa6338;--bg:#f5f5f7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--txt);background:var(--bg);padding-bottom:75px;line-height:1.4}
+.hidden{display:none!important}
+.box{max-width:600px;margin:0 auto;width:100%}
+header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid #e5e7eb;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;height:56px;gap:8px}
+.brand{display:flex;align-items:center;gap:8px;cursor:pointer;overflow:hidden}
+.brand img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid #ddd}
+.brand span{font-size:19px;font-weight:900;letter-spacing:-.5px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acts{display:flex;align-items:center;gap:10px}
+.pill{background:#111827;color:#fff;border:none;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer}
+.ibtn{position:relative;background:none;border:none;font-size:20px;padding:6px;cursor:pointer;color:var(--txt)}
+.bdg{position:absolute;top:0;right:0;background:var(--acc);color:#fff;font-size:10px;font-weight:800;min-width:17px;height:17px;border-radius:99px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.vbar{background:#f59e0b;color:#fff;padding:8px 14px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:space-between}
+.vbar button{background:#111;color:#fff;border:none;padding:4px 10px;border-radius:6px;font-size:11px;font-weight:700}
+.hero{background:#fff;min-height:80vh;display:flex;flex-direction:column}
+.himg{position:relative;width:100%;aspect-ratio:4/5;max-height:60vh;background:#e5e7eb;cursor:pointer;overflow:hidden}
+.himg img{width:100%;height:100%;object-fit:cover}
+.hov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.15) 55%,transparent 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:20px;color:#fff}
+.tcat{align-self:flex-start;background:var(--acc);color:#fff;font-size:11px;font-weight:800;text-transform:uppercase;padding:4px 10px;border-radius:4px;margin-bottom:8px}
+.hov h1{font-size:23px;font-weight:900;line-height:1.2}
+.hov p{font-size:12px;color:#e5e7eb;margin-top:6px}
+.hbtns{padding:16px;display:flex;flex-direction:column;gap:10px}
+.bpri{width:100%;background:#111827;color:#fff;border:none;padding:15px;border-radius:10px;font-size:14px;font-weight:800;text-transform:uppercase;cursor:pointer;text-align:center}
+.bwa{width:100%;background:#16a34a;color:#fff;border:none;text-decoration:none;padding:14px;border-radius:10px;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.subh{background:#fff;padding:12px 14px;border-bottom:1px solid #eee;display:flex;align-items:center;gap:10px}
+.bk{width:34px;height:34px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.prow{display:flex;gap:12px;padding:12px 14px;background:#fff;border-bottom:1px solid #f0f0f0;cursor:pointer}
+.pthumb{position:relative;width:105px;height:105px;border-radius:8px;overflow:hidden;background:#f3f4f6;flex-shrink:0;border:1px solid #eee}
+.pthumb img{width:100%;height:100%;object-fit:cover}
+.tbdg{position:absolute;bottom:4px;right:4px;background:rgba(0,0,0,.65);color:#fff;font-size:10px;padding:2px 6px;border-radius:4px}
+.vbdg{position:absolute;top:4px;left:4px;background:rgba(0,0,0,.75);color:#fff;font-size:10px;padding:2px 6px;border-radius:4px;font-weight:700}
+.pinfo{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+.bdgs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:4px}
+.borig{background:#111;color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:3px}
+.bfree{background:#059669;color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:3px}
+.ptitle{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pdesc{font-size:12px;color:#6b7280;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}
+.pline{display:flex;align-items:baseline;gap:6px;margin-top:6px}
+.pmain{font-size:16px;font-weight:900;color:var(--acc)}
+.pold{font-size:12px;color:#9ca3af;text-decoration:line-through}
+.dgal{position:relative;width:100%;aspect-ratio:1/1;background:#f3f4f6}
+.dgal img{width:100%;height:100%;object-fit:cover}
+.scnt{position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px}
+.fvid{position:absolute;bottom:48px;right:12px;width:92px;height:124px;border-radius:10px;overflow:hidden;border:2px solid #fff;box-shadow:0 6px 20px rgba(0,0,0,.35);background:#000;z-index:20;cursor:pointer}
+.fvidc{position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.75);color:#fff;border:none;font-size:11px;font-weight:700;z-index:25;cursor:pointer}
+.fvido{position:absolute;inset:0;background:rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.pcirc{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.28);border:1.5px solid #fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.tstrip{display:flex;gap:8px;padding:10px 14px;overflow-x:auto;background:#fafafa;border-bottom:1px solid #eee}
+.tstrip img,.vtbtn{width:54px;height:54px;border-radius:6px;object-fit:cover;flex-shrink:0;cursor:pointer}
+.vtbtn{background:#111827;color:#fff;border:none;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.dblk{background:#fff;padding:14px;border-bottom:8px solid #f5f5f7}
+.dpill{background:var(--acc);color:#fff;font-size:11px;font-weight:800;padding:2px 6px;border-radius:3px}
+.cban{margin-top:8px;background:#fff7ed;border:1px solid #fed7aa;color:var(--acc);font-size:11px;font-weight:700;padding:6px 10px;border-radius:6px;display:inline-block}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{padding:7px 14px;border-radius:6px;border:1px solid #d1d5db;background:#fff;font-size:12px;font-weight:600;cursor:pointer}
+.chip.act{border-color:#111827;background:#111827;color:#fff}
+.qbox{display:inline-flex;align-items:center;border:1px solid #d1d5db;border-radius:6px;overflow:hidden}
+.qbox button{background:#f9fafb;border:none;padding:6px 12px;font-weight:800;font-size:14px;cursor:pointer}
+.qbox span{padding:0 14px;font-size:13px;font-weight:800}
+.bbar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e5e7eb;padding:8px 12px;z-index:40}
+.bbar-in{max-width:600px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.bwas{border:1.5px solid #16a34a;color:#16a34a;background:#fff;text-decoration:none;padding:8px 14px;border-radius:8px;font-size:11px;font-weight:800;display:flex;flex-direction:column;align-items:center}
+.badd{flex:1;background:#111827;color:#fff;border:none;padding:11px;border-radius:8px;font-size:13px;font-weight:900;text-transform:uppercase;cursor:pointer}
+.sgrp{background:#fff;border-radius:12px;border:1px solid #e5e7eb;overflow:hidden;margin-bottom:14px}
+.srow{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #f3f4f6;width:100%;background:#fff;border-left:none;border-right:none;border-top:none;text-align:left;cursor:pointer;gap:10px}
+.srow:last-child{border-bottom:none}
+.sico{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.finp{width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:13px;background:#fff}
+.flbl{display:block;font-size:12px;font-weight:700;margin-bottom:5px;color:#374151}
+.drw-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;display:flex;justify-content:flex-end}
+.drw{background:#fff;width:100%;max-width:380px;height:100%;display:flex;flex-direction:column;justify-content:space-between}
+.mctr{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px}
+footer{background:#fff;border-top:1px solid #e5e7eb;padding:20px 16px;text-align:center;font-size:12px;color:#6b7280;margin-top:24px}
+</style>
+</head>
+<body>
 
-    /* BARRA MODO VISITANTE */
-    .visitor-bar {
-      background: #f59e0b; color: #fff; padding: 8px 14px; font-size: 12px; font-weight: 700;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .visitor-bar button { background: #111; color: #fff; border: none; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+<header>
+  <div class="box hdr">
+    <div class="brand" onclick="goHome()">
+      <img id="hdrLogo" src="" class="hidden">
+      <span id="hdrName">HeraCommerce</span>
+    </div>
+    <div class="acts">
+      <button id="admBtn" class="pill" onclick="toggleAdm()">Painel</button>
+      <button class="ibtn" onclick="openCart()">🛒<span id="cBdg" class="bdg">0</span></button>
+      <button class="ibtn" onclick="togMenu()">☰</button>
+    </div>
+  </div>
+</header>
 
-    /* CAPA DA CAMPANHA */
-    .campaign-hero { background: #fff; min-height: 80vh; display: flex; flex-direction: column; }
-    .hero-img-box {
-      position: relative; width: 100%; aspect-ratio: 4/5; max-height: 62vh;
-      background: #e5e7eb; cursor: pointer; overflow: hidden;
-    }
-    .hero-img-box img { width: 100%; height: 100%; object-fit: cover; }
-    .hero-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.15) 55%, transparent 100%);
-      display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; color: #fff;
-    }
-    .tag-cat {
-      align-self: flex-start; background: var(--accent); color: #fff;
-      font-size: 11px; font-weight: 800; text-transform: uppercase;
-      padding: 4px 10px; border-radius: 4px; margin-bottom: 8px;
-    }
-    .hero-overlay h1 { font-size: 24px; font-weight: 900; line-height: 1.2; }
-    .hero-overlay p { font-size: 12px; color: #e5e7eb; margin-top: 6px; }
-    .hero-buttons { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-    .btn-primary {
-      width: 100%; background: #111827; color: #fff; border: none;
-      padding: 15px; border-radius: 10px; font-size: 14px; font-weight: 800;
-      text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; text-align: center;
-    }
-    .btn-whatsapp {
-      width: 100%; background: #16a34a; color: #fff; border: none; text-decoration: none;
-      padding: 14px; border-radius: 10px; font-size: 14px; font-weight: 800;
-      display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
-    }
+<div id="vBar" class="box vbar hidden">
+  <span>👁️ A ver como Visitante</span>
+  <button onclick="exitVis()">Voltar ao Painel</button>
+</div>
 
-    /* LISTA DE POSTS EM FILA */
-    .sub-header {
-      background: #fff; padding: 12px 14px; border-bottom: 1px solid #eee;
-      display: flex; align-items: center; gap: 10px;
-    }
-    .back-btn {
-      width: 34px; height: 34px; border-radius: 50%; border: 1px solid #ddd;
-      background: #fff; font-size: 16px; font-weight: 700; cursor: pointer;
-    }
-    .post-row {
-      display: flex; gap: 12px; padding: 12px 14px; background: #fff;
-      border-bottom: 1px solid #f0f0f0; cursor: pointer;
-    }
-    .post-row-thumb {
-      position: relative; width: 105px; height: 105px; border-radius: 8px;
-      overflow: hidden; background: #f3f4f6; flex-shrink: 0; border: 1px solid #eee;
-    }
-    .post-row-thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .thumb-badge {
-      position: absolute; bottom: 4px; right: 4px; background: rgba(0,0,0,0.65);
-      color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 4px;
-    }
-    .vid-badge {
-      position: absolute; top: 4px; left: 4px; background: rgba(0,0,0,0.75);
-      color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: 700;
-    }
-    .post-row-info { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
-    .badges-line { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 4px; }
-    .badge-orig { background: #111; color: #fff; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 3px; }
-    .badge-free { background: #059669; color: #fff; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 3px; }
-    .post-row-title { font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .post-row-desc { font-size: 12px; color: #6b7280; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 2px; }
-    .price-line { display: flex; align-items: baseline; gap: 6px; margin-top: 6px; }
-    .price-main { font-size: 16px; font-weight: 900; color: var(--accent); }
-    .price-old { font-size: 12px; color: #9ca3af; text-decoration: line-through; }
+<main id="app" class="box"></main>
 
-    /* DETALHE DO POST ESTILO SHEIN */
-    .detail-gallery { position: relative; width: 100%; aspect-ratio: 1/1; background: #f3f4f6; }
-    .detail-gallery img { width: 100%; height: 100%; object-fit: cover; }
-    .slide-counter {
-      position: absolute; bottom: 12px; right: 12px; background: rgba(0,0,0,0.65);
-      color: #fff; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px;
-    }
-    /* MINI-PLAYER VÍDEO FLUTUANTE ESTILO SHEIN */
-    .floating-vid-box {
-      position: absolute; bottom: 48px; right: 12px; width: 92px; height: 124px;
-      border-radius: 10px; overflow: hidden; border: 2px solid #fff;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.35); background: #000; z-index: 20; cursor: pointer;
-    }
-    .floating-vid-close {
-      position: absolute; top: 4px; right: 4px; width: 20px; height: 20px;
-      border-radius: 50%; background: rgba(0,0,0,0.75); color: #fff; border: none;
-      font-size: 11px; font-weight: 700; z-index: 25; cursor: pointer;
-    }
-    .floating-vid-overlay {
-      position: absolute; inset: 0; background: rgba(0,0,0,0.35);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff;
-    }
-    .play-circle {
-      width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.28);
-      border: 1.5px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 13px;
-    }
-    .thumbs-strip {
-      display: flex; gap: 8px; padding: 10px 14px; overflow-x: auto;
-      background: #fafafa; border-bottom: 1px solid #eee;
-    }
-    .thumbs-strip img, .vid-thumb-btn {
-      width: 54px; height: 54px; border-radius: 6px; object-fit: cover; flex-shrink: 0; cursor: pointer;
-    }
-    .vid-thumb-btn {
-      background: #111827; color: #fff; border: none; font-size: 10px; font-weight: 700;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-    }
-    .detail-block { background: #fff; padding: 14px; border-bottom: 8px solid #f5f5f7; }
-    .discount-pill { background: var(--accent); color: #fff; font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 3px; }
-    .coupon-banner {
-      margin-top: 8px; background: #fff7ed; border: 1px solid #fed7aa; color: var(--accent);
-      font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 6px; display: inline-block;
-    }
-    .size-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-    .chip {
-      padding: 7px 14px; border-radius: 6px; border: 1px solid #d1d5db;
-      background: #fff; font-size: 12px; font-weight: 600; cursor: pointer;
-    }
-    .chip.active { border-color: #111827; background: #111827; color: #fff; }
-    .qty-box { display: inline-flex; align-items: center; border: 1px solid #d1d5db; border-radius: 6px; overflow: hidden; }
-    .qty-box button { background: #f9fafb; border: none; padding: 6px 12px; font-weight: 800; font-size: 14px; cursor: pointer; }
-    .qty-box span { padding: 0 14px; font-size: 13px; font-weight: 800; }
+<footer class="box">
+  <p id="ftName" style="font-weight:800;font-size:14px;color:var(--txt)">HeraCommerce</p>
+  <p id="ftTxt" style="margin-top:4px">Entregas rápidas em Luanda e todas as províncias.</p>
+  <p style="margin-top:6px;font-weight:600">📞 <span id="ftPh">+244 900 000 000</span> | ✉️ <span id="ftEm">contacto@heracommerce.ao</span></p>
+  <p style="margin-top:8px;font-size:11px;color:#9ca3af">© 2026 Todos os direitos reservados.</p>
+</footer>
 
-    /* BARRA FIXA DE COMPRA NO FUNDO */
-    .bottom-bar {
-      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
-      border-top: 1px solid #e5e7eb; padding: 8px 12px; z-index: 40;
-    }
-    .bottom-bar-inner { max-width: 600px; margin: 0 auto; display: flex; gap: 10px; align-items: center; }
-    .btn-wa-small {
-      border: 1.5px solid #16a34a; color: #16a34a; background: #fff; text-decoration: none;
-      padding: 8px 14px; border-radius: 8px; font-size: 11px; font-weight: 800;
-      display: flex; flex-direction: column; align-items: center;
-    }
-    .btn-add-cart {
+<div id="mDrw" class="drw-bg hidden">
+  <div class="drw" style="max-width:290px">
+    <div>
