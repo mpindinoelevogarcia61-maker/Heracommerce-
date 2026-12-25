@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HeraCommerce</title>
+  <script src="https://tailwindcss.com"></script>
+  <script src="https://jsdelivr.net"></script>
+  <link rel="stylesheet" href="https://cloudflare.com" />
+  <style>
+    :root {
+      --site-text-color: #111827;
+      --site-accent-color: #fa6338;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--site-text-color);
+      background-color: #f6f6f6;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .dynamic-text { color: var(--site-text-color); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .shein-shadow { box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between pb-16">
+
+  <!-- CABEÇALHO ESTILO SHEIN -->
+  <header class="sticky top-0 z-40 bg-white border-b border-gray-200 shein-shadow">
+    <div class="max-w-3xl mx-auto px-3 h-14 flex items-center justify-between gap-2">
+      <!-- Logotipo + Nome -->
+      <div onclick="goHome()" class="flex items-center gap-2 cursor-pointer overflow-hidden">
+        <img id="headerLogo" src="" alt="Logo" class="w-8 h-8 rounded-full object-cover hidden border border-gray-200" />
+        <span id="headerSiteName" class="font-black text-xl tracking-tighter uppercase dynamic-text truncate">HeraCommerce</span>
+      </div>
+
+      <!-- Ações Direita: Admin (se dono) + Carrinho + Hambúrguer -->
+      <div class="flex items-center gap-3">
+        <button id="adminToggleBtn" onclick="toggleAdminView()" class="text-xs font-bold px-2.5 py-1.5 rounded-full bg-gray-900 text-white flex items-center gap-1.5">
+          <i class="fa-solid fa-gear"></i> <span id="adminBtnLabel">Painel</span>
+        </button>
+
+        <button onclick="openCart()" class="relative p-1.5 dynamic-text">
+          <i class="fa-solid fa-bag-shopping text-xl"></i>
+          <span id="cartBadge" class="absolute -top-0.5 -right-1 bg-[#fa6338] text-white text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center">0</span>
+        </button>
+
+        <button onclick="toggleMenuDrawer()" class="p-1.5 dynamic-text">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BANNER MODO VISITANTE (QUANDO O DONO ESTÁ A TESTAR) -->
+  <div id="visitorPreviewBar" class="hidden bg-amber-500 text-white text-xs font-bold px-4 py-2 flex items-center justify-between max-w-3xl mx-auto w-full">
+    <span><i class="fa-solid fa-eye mr-1"></i> A visualizar como Visitante</span>
+    <button onclick="exitVisitorPreview()" class="bg-black text-white px-2.5 py-1 rounded text-[11px]">Voltar ao Painel</button>
+  </div>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main id="appContainer" class="flex-1 max-w-3xl mx-auto w-full">
+    <!-- Renderizado dinamicamente via JS -->
+  </main>
+
+  <!-- RODAPÉ CONFIGURÁVEL -->
+  <footer id="siteFooter" class="bg-white border-t border-gray-200 mt-8 py-6 px-4 text-xs text-gray-600">
+    <div class="max-w-3xl mx-auto space-y-2 text-center">
+      <p id="footerSiteName" class="font-bold text-sm dynamic-text">HeraCommerce</p>
+      <p id="footerInfoText">Entregas rápidas e seguras em toda Angola.</p>
+      <div class="flex flex-wrap justify-center gap-4 pt-1 text-gray-700 font-medium">
+        <span id="footerPhoneWrap"><i class="fa-brands fa-whatsapp text-green-600 mr-1"></i><span id="footerPhone">+244 900 000 000</span></span>
+        <span id="footerEmailWrap"><i class="fa-regular fa-envelope mr-1"></i><span id="footerEmail">contacto@heracommerce.ao</span></span>
+      </div>
+      <p class="text-[11px] text-gray-400 pt-2">© 2026 Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- MENU HAMBÚRGUER (TODAS AS CAMPANHAS) -->
+  <div id="menuDrawer" class="fixed inset-0 bg-black/50 z-50 hidden flex justify-end">
+    <div class="bg-white w-72 h-full flex flex-col justify-between shadow-2xl">
+      <div>
+        <div class="p-4 border-b flex items-center justify-between">
+          <span class="font-black text-base uppercase dynamic-text">Campanhas</span>
+          <button onclick="toggleMenuDrawer()" class="p-1 text-gray-500"><i class="fa-solid fa-xmark text-xl"></i></button>
+        </div>
+        <div id="menuCampaignList" class="divide-y divide-gray-100 overflow-y-auto max-h-[75vh]">
+          <!-- Lista de campanhas -->
+        </div>
+      </div>
+      <div class="p-4 border-t bg-gray-50">
+        <button onclick="toggleMenuDrawer(); openAdminLoginOrPanel();" class="w-full py-2 text-xs font-bold text-gray-600 border border-gray-300 rounded-lg">
+          <i class="fa-solid fa-lock mr-1"></i> Área Administrativa
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAVETA DO CARRINHO + CUPÃO + WHATSAPP -->
+  <div id="cartDrawer" class="fixed inset-0 bg-black/60 z-50 hidden flex justify-end">
+    <div class="bg-white w-full max-w-md h-full flex flex-col justify-between shadow-2xl">
+      <div class="p-4 border-b flex items-center justify-between bg-white">
+        <h3 class="font-bold text-base flex items-center gap-2 dynamic-text">
+          <i class="fa-solid fa-bag-shopping text-[#fa6338]"></i> Meu Carrinho
+        </h3>
+        <button onclick="closeCart()" class="p-1 text-gray-500"><i class="fa-solid fa-xmark text-xl"></i></button>
+      </div>
+
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-3 space-y-2.5 bg-gray-50">
+        <!-- Itens do carrinho -->
+      </div>
+
+      <!-- Resumo e Finalização -->
+      <div class="p-4 border-t bg-white space-y-2.5">
+        <!-- Aviso de Cupão na compra de 2+ produtos -->
+        <div id="couponNoticeBox" class="hidden bg-orange-50 border border-orange-200 rounded-lg p-2.5 text-xs">
+          <div class="flex items-center justify-between font-bold text-[#fa6338]">
+            <span><i class="fa-solid fa-ticket mr-1"></i> Cupão Desbloqueado (2+ itens)!</span>
+            <span id="generatedCouponCode" class="bg-[#fa6338] text-white px-2 py-0.5 rounded font-mono">HERA20</span>
+          </div>
+          <p class="text-[11px] text-gray-600 mt-1">Código gerado para enviar ao cliente ou aplicar desconto nesta compra.</p>
+          <div class="flex gap-1.5 mt-2">
+            <input type="text" id="applyCouponInput" placeholder="Inserir código do cupão" class="flex-1 border rounded px-2 py-1 text-xs uppercase" />
+            <button onclick="applyCoupon()" class="bg-gray-900 text-white px-3 py-1 rounded text-xs font-bold">Aplicar</button>
+          </div>
+        </div>
+
+        <div class="space-y-1 text-xs">
+          <div class="flex justify-between text-gray-500">
+            <span>Subtotal:</span>
+            <span id="cartSubtotal">0 Kz</span>
+          </div>
+          <div id="discountRow" class="hidden flex justify-between text-green-600 font-bold">
+            <span>Desconto Cupão:</span>
+            <span id="cartDiscount">- 0 Kz</span>
+          </div>
+          <div class="flex justify-between font-black text-base pt-1 border-t">
+            <span>Total:</span>
+            <span id="cartTotal" class="text-[#fa6338]">0 Kz</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <input type="text" id="checkoutName" placeholder="Seu Nome *" class="border rounded-lg px-2.5 py-2 text-xs focus:outline-none focus:border-black" />
+          <select id="checkoutProvince" class="border rounded-lg px-2 py-2 text-xs bg-white focus:outline-none focus:border-black">
+            <option value="Luanda">Luanda</option>
+            <option value="Benguela">Benguela</option>
+            <option value="Huíla">Huíla</option>
+            <option value="Cabinda">Cabinda</option>
+            <option value="Huambo">Huambo</option>
+            <option value="Cuanza Sul">Cuanza Sul</option>
+            <option value="Malanje">Malanje</option>
+            <option value="Uíge">Uíge</option>
+            <option value="Namibe">Namibe</option>
+            <option value="Outra Província">Outra Província</option>
+          </select>
+        </div>
+        <input type="text" id="checkoutAddress" placeholder="Bairro / Ponto de Referência *" class="w-full border rounded-lg px-2.5 py-2 text-xs focus:outline-none focus:border-black" />
+
+        <button onclick="sendOrderWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-lg text-sm flex items-center justify-center gap-2 shadow">
+          <i class="fa-brands fa-whatsapp text-lg"></i> Finalizar Pedido no WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PLAYER DE VÍDEO EXPANDIDO -->
+  <div id="videoModal" class="fixed inset-0 bg-black/90 z-50 hidden flex flex-col items-center justify-center p-3">
+    <div class="w-full max-w-lg flex justify-end mb-2">
+      <button onclick="closeVideoModal()" class="text-white bg-white/20 w-9 h-9 rounded-full flex items-center justify-center">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+    </div>
+    <div id="videoPlayerFrame" class="w-full max-w-lg aspect-[9/16] max-h-[75vh] bg-black rounded-xl overflow-hidden shadow-2xl"></div>
+  </div>
+
+  <script>
+    // ==========================================
+    // ESTADO E CONFIGURAÇÃO DO SISTEMA
+    // ==========================================
+    const DEFAULT_DATA = {
+      settings: {
+        siteName: "HeraCommerce",
+        logoUrl: "",
+        textColor: "#111827",
+        whatsapp: "244900000000",
+        email: "contacto@heracommerce.ao",
+        footerText: "Entregas rápidas em Luanda e envio para todas as províncias.",
+        couponDiscountPercent: 10,
+        adminPin: "1234",
