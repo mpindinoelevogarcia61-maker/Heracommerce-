@@ -4,188 +4,188 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>HeraCommerce</title>
-  <script src="https://tailwindcss.com"></script>
-  <script src="https://jsdelivr.net"></script>
-  <link rel="stylesheet" href="https://cloudflare.com" />
   <style>
     :root {
-      --site-text-color: #111827;
-      --site-accent-color: #fa6338;
+      --text-color: #111827;
+      --accent: #fa6338;
+      --bg: #f5f5f7;
     }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: var(--site-text-color);
-      background-color: #f6f6f6;
-      -webkit-tap-highlight-color: transparent;
+      color: var(--text-color);
+      background: var(--bg);
+      padding-bottom: 75px;
+      line-height: 1.4;
     }
-    .dynamic-text { color: var(--site-text-color); }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .shein-shadow { box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
-  </style>
-</head>
-<body class="min-h-screen flex flex-col justify-between pb-16">
+    .hidden { display: none !important; }
+    .container { max-width: 600px; margin: 0 auto; width: 100%; }
+    
+    /* CABEÇALHO ESTILO SHEIN */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: #fff; border-bottom: 1px solid #e5e7eb;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px; height: 56px; gap: 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; cursor: pointer; overflow: hidden; }
+    .brand img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1px solid #ddd; }
+    .brand span { font-size: 19px; font-weight: 900; letter-spacing: -0.5px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-pill {
+      background: #111827; color: #fff; border: none;
+      padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .icon-btn {
+      position: relative; background: none; border: none; font-size: 20px;
+      padding: 6px; cursor: pointer; color: var(--text-color);
+    }
+    .badge {
+      position: absolute; top: 0; right: 0; background: var(--accent); color: #fff;
+      font-size: 10px; font-weight: 800; min-width: 17px; height: 17px;
+      border-radius: 99px; display: flex; align-items: center; justify-content: center; padding: 0 4px;
+    }
 
-  <!-- CABEÇALHO ESTILO SHEIN -->
-  <header class="sticky top-0 z-40 bg-white border-b border-gray-200 shein-shadow">
-    <div class="max-w-3xl mx-auto px-3 h-14 flex items-center justify-between gap-2">
-      <!-- Logotipo + Nome -->
-      <div onclick="goHome()" class="flex items-center gap-2 cursor-pointer overflow-hidden">
-        <img id="headerLogo" src="" alt="Logo" class="w-8 h-8 rounded-full object-cover hidden border border-gray-200" />
-        <span id="headerSiteName" class="font-black text-xl tracking-tighter uppercase dynamic-text truncate">HeraCommerce</span>
-      </div>
+    /* BARRA MODO VISITANTE */
+    .visitor-bar {
+      background: #f59e0b; color: #fff; padding: 8px 14px; font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .visitor-bar button { background: #111; color: #fff; border: none; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; }
 
-      <!-- Ações Direita: Admin (se dono) + Carrinho + Hambúrguer -->
-      <div class="flex items-center gap-3">
-        <button id="adminToggleBtn" onclick="toggleAdminView()" class="text-xs font-bold px-2.5 py-1.5 rounded-full bg-gray-900 text-white flex items-center gap-1.5">
-          <i class="fa-solid fa-gear"></i> <span id="adminBtnLabel">Painel</span>
-        </button>
+    /* CAPA DA CAMPANHA */
+    .campaign-hero { background: #fff; min-height: 80vh; display: flex; flex-direction: column; }
+    .hero-img-box {
+      position: relative; width: 100%; aspect-ratio: 4/5; max-height: 62vh;
+      background: #e5e7eb; cursor: pointer; overflow: hidden;
+    }
+    .hero-img-box img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.15) 55%, transparent 100%);
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; color: #fff;
+    }
+    .tag-cat {
+      align-self: flex-start; background: var(--accent); color: #fff;
+      font-size: 11px; font-weight: 800; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 4px; margin-bottom: 8px;
+    }
+    .hero-overlay h1 { font-size: 24px; font-weight: 900; line-height: 1.2; }
+    .hero-overlay p { font-size: 12px; color: #e5e7eb; margin-top: 6px; }
+    .hero-buttons { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .btn-primary {
+      width: 100%; background: #111827; color: #fff; border: none;
+      padding: 15px; border-radius: 10px; font-size: 14px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; text-align: center;
+    }
+    .btn-whatsapp {
+      width: 100%; background: #16a34a; color: #fff; border: none; text-decoration: none;
+      padding: 14px; border-radius: 10px; font-size: 14px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
+    }
 
-        <button onclick="openCart()" class="relative p-1.5 dynamic-text">
-          <i class="fa-solid fa-bag-shopping text-xl"></i>
-          <span id="cartBadge" class="absolute -top-0.5 -right-1 bg-[#fa6338] text-white text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center">0</span>
-        </button>
+    /* LISTA DE POSTS EM FILA */
+    .sub-header {
+      background: #fff; padding: 12px 14px; border-bottom: 1px solid #eee;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .back-btn {
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid #ddd;
+      background: #fff; font-size: 16px; font-weight: 700; cursor: pointer;
+    }
+    .post-row {
+      display: flex; gap: 12px; padding: 12px 14px; background: #fff;
+      border-bottom: 1px solid #f0f0f0; cursor: pointer;
+    }
+    .post-row-thumb {
+      position: relative; width: 105px; height: 105px; border-radius: 8px;
+      overflow: hidden; background: #f3f4f6; flex-shrink: 0; border: 1px solid #eee;
+    }
+    .post-row-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .thumb-badge {
+      position: absolute; bottom: 4px; right: 4px; background: rgba(0,0,0,0.65);
+      color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 4px;
+    }
+    .vid-badge {
+      position: absolute; top: 4px; left: 4px; background: rgba(0,0,0,0.75);
+      color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: 700;
+    }
+    .post-row-info { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+    .badges-line { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 4px; }
+    .badge-orig { background: #111; color: #fff; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 3px; }
+    .badge-free { background: #059669; color: #fff; font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 3px; }
+    .post-row-title { font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .post-row-desc { font-size: 12px; color: #6b7280; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 2px; }
+    .price-line { display: flex; align-items: baseline; gap: 6px; margin-top: 6px; }
+    .price-main { font-size: 16px; font-weight: 900; color: var(--accent); }
+    .price-old { font-size: 12px; color: #9ca3af; text-decoration: line-through; }
 
-        <button onclick="toggleMenuDrawer()" class="p-1.5 dynamic-text">
-          <i class="fa-solid fa-bars text-xl"></i>
-        </button>
-      </div>
-    </div>
-  </header>
+    /* DETALHE DO POST ESTILO SHEIN */
+    .detail-gallery { position: relative; width: 100%; aspect-ratio: 1/1; background: #f3f4f6; }
+    .detail-gallery img { width: 100%; height: 100%; object-fit: cover; }
+    .slide-counter {
+      position: absolute; bottom: 12px; right: 12px; background: rgba(0,0,0,0.65);
+      color: #fff; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px;
+    }
+    /* MINI-PLAYER VÍDEO FLUTUANTE ESTILO SHEIN */
+    .floating-vid-box {
+      position: absolute; bottom: 48px; right: 12px; width: 92px; height: 124px;
+      border-radius: 10px; overflow: hidden; border: 2px solid #fff;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35); background: #000; z-index: 20; cursor: pointer;
+    }
+    .floating-vid-close {
+      position: absolute; top: 4px; right: 4px; width: 20px; height: 20px;
+      border-radius: 50%; background: rgba(0,0,0,0.75); color: #fff; border: none;
+      font-size: 11px; font-weight: 700; z-index: 25; cursor: pointer;
+    }
+    .floating-vid-overlay {
+      position: absolute; inset: 0; background: rgba(0,0,0,0.35);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff;
+    }
+    .play-circle {
+      width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.28);
+      border: 1.5px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 13px;
+    }
+    .thumbs-strip {
+      display: flex; gap: 8px; padding: 10px 14px; overflow-x: auto;
+      background: #fafafa; border-bottom: 1px solid #eee;
+    }
+    .thumbs-strip img, .vid-thumb-btn {
+      width: 54px; height: 54px; border-radius: 6px; object-fit: cover; flex-shrink: 0; cursor: pointer;
+    }
+    .vid-thumb-btn {
+      background: #111827; color: #fff; border: none; font-size: 10px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    }
+    .detail-block { background: #fff; padding: 14px; border-bottom: 8px solid #f5f5f7; }
+    .discount-pill { background: var(--accent); color: #fff; font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 3px; }
+    .coupon-banner {
+      margin-top: 8px; background: #fff7ed; border: 1px solid #fed7aa; color: var(--accent);
+      font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 6px; display: inline-block;
+    }
+    .size-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .chip {
+      padding: 7px 14px; border-radius: 6px; border: 1px solid #d1d5db;
+      background: #fff; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .chip.active { border-color: #111827; background: #111827; color: #fff; }
+    .qty-box { display: inline-flex; align-items: center; border: 1px solid #d1d5db; border-radius: 6px; overflow: hidden; }
+    .qty-box button { background: #f9fafb; border: none; padding: 6px 12px; font-weight: 800; font-size: 14px; cursor: pointer; }
+    .qty-box span { padding: 0 14px; font-size: 13px; font-weight: 800; }
 
-  <!-- BANNER MODO VISITANTE (QUANDO O DONO ESTÁ A TESTAR) -->
-  <div id="visitorPreviewBar" class="hidden bg-amber-500 text-white text-xs font-bold px-4 py-2 flex items-center justify-between max-w-3xl mx-auto w-full">
-    <span><i class="fa-solid fa-eye mr-1"></i> A visualizar como Visitante</span>
-    <button onclick="exitVisitorPreview()" class="bg-black text-white px-2.5 py-1 rounded text-[11px]">Voltar ao Painel</button>
-  </div>
-
-  <!-- CONTEÚDO PRINCIPAL -->
-  <main id="appContainer" class="flex-1 max-w-3xl mx-auto w-full">
-    <!-- Renderizado dinamicamente via JS -->
-  </main>
-
-  <!-- RODAPÉ CONFIGURÁVEL -->
-  <footer id="siteFooter" class="bg-white border-t border-gray-200 mt-8 py-6 px-4 text-xs text-gray-600">
-    <div class="max-w-3xl mx-auto space-y-2 text-center">
-      <p id="footerSiteName" class="font-bold text-sm dynamic-text">HeraCommerce</p>
-      <p id="footerInfoText">Entregas rápidas e seguras em toda Angola.</p>
-      <div class="flex flex-wrap justify-center gap-4 pt-1 text-gray-700 font-medium">
-        <span id="footerPhoneWrap"><i class="fa-brands fa-whatsapp text-green-600 mr-1"></i><span id="footerPhone">+244 900 000 000</span></span>
-        <span id="footerEmailWrap"><i class="fa-regular fa-envelope mr-1"></i><span id="footerEmail">contacto@heracommerce.ao</span></span>
-      </div>
-      <p class="text-[11px] text-gray-400 pt-2">© 2026 Todos os direitos reservados.</p>
-    </div>
-  </footer>
-
-  <!-- MENU HAMBÚRGUER (TODAS AS CAMPANHAS) -->
-  <div id="menuDrawer" class="fixed inset-0 bg-black/50 z-50 hidden flex justify-end">
-    <div class="bg-white w-72 h-full flex flex-col justify-between shadow-2xl">
-      <div>
-        <div class="p-4 border-b flex items-center justify-between">
-          <span class="font-black text-base uppercase dynamic-text">Campanhas</span>
-          <button onclick="toggleMenuDrawer()" class="p-1 text-gray-500"><i class="fa-solid fa-xmark text-xl"></i></button>
-        </div>
-        <div id="menuCampaignList" class="divide-y divide-gray-100 overflow-y-auto max-h-[75vh]">
-          <!-- Lista de campanhas -->
-        </div>
-      </div>
-      <div class="p-4 border-t bg-gray-50">
-        <button onclick="toggleMenuDrawer(); openAdminLoginOrPanel();" class="w-full py-2 text-xs font-bold text-gray-600 border border-gray-300 rounded-lg">
-          <i class="fa-solid fa-lock mr-1"></i> Área Administrativa
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- GAVETA DO CARRINHO + CUPÃO + WHATSAPP -->
-  <div id="cartDrawer" class="fixed inset-0 bg-black/60 z-50 hidden flex justify-end">
-    <div class="bg-white w-full max-w-md h-full flex flex-col justify-between shadow-2xl">
-      <div class="p-4 border-b flex items-center justify-between bg-white">
-        <h3 class="font-bold text-base flex items-center gap-2 dynamic-text">
-          <i class="fa-solid fa-bag-shopping text-[#fa6338]"></i> Meu Carrinho
-        </h3>
-        <button onclick="closeCart()" class="p-1 text-gray-500"><i class="fa-solid fa-xmark text-xl"></i></button>
-      </div>
-
-      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-3 space-y-2.5 bg-gray-50">
-        <!-- Itens do carrinho -->
-      </div>
-
-      <!-- Resumo e Finalização -->
-      <div class="p-4 border-t bg-white space-y-2.5">
-        <!-- Aviso de Cupão na compra de 2+ produtos -->
-        <div id="couponNoticeBox" class="hidden bg-orange-50 border border-orange-200 rounded-lg p-2.5 text-xs">
-          <div class="flex items-center justify-between font-bold text-[#fa6338]">
-            <span><i class="fa-solid fa-ticket mr-1"></i> Cupão Desbloqueado (2+ itens)!</span>
-            <span id="generatedCouponCode" class="bg-[#fa6338] text-white px-2 py-0.5 rounded font-mono">HERA20</span>
-          </div>
-          <p class="text-[11px] text-gray-600 mt-1">Código gerado para enviar ao cliente ou aplicar desconto nesta compra.</p>
-          <div class="flex gap-1.5 mt-2">
-            <input type="text" id="applyCouponInput" placeholder="Inserir código do cupão" class="flex-1 border rounded px-2 py-1 text-xs uppercase" />
-            <button onclick="applyCoupon()" class="bg-gray-900 text-white px-3 py-1 rounded text-xs font-bold">Aplicar</button>
-          </div>
-        </div>
-
-        <div class="space-y-1 text-xs">
-          <div class="flex justify-between text-gray-500">
-            <span>Subtotal:</span>
-            <span id="cartSubtotal">0 Kz</span>
-          </div>
-          <div id="discountRow" class="hidden flex justify-between text-green-600 font-bold">
-            <span>Desconto Cupão:</span>
-            <span id="cartDiscount">- 0 Kz</span>
-          </div>
-          <div class="flex justify-between font-black text-base pt-1 border-t">
-            <span>Total:</span>
-            <span id="cartTotal" class="text-[#fa6338]">0 Kz</span>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2">
-          <input type="text" id="checkoutName" placeholder="Seu Nome *" class="border rounded-lg px-2.5 py-2 text-xs focus:outline-none focus:border-black" />
-          <select id="checkoutProvince" class="border rounded-lg px-2 py-2 text-xs bg-white focus:outline-none focus:border-black">
-            <option value="Luanda">Luanda</option>
-            <option value="Benguela">Benguela</option>
-            <option value="Huíla">Huíla</option>
-            <option value="Cabinda">Cabinda</option>
-            <option value="Huambo">Huambo</option>
-            <option value="Cuanza Sul">Cuanza Sul</option>
-            <option value="Malanje">Malanje</option>
-            <option value="Uíge">Uíge</option>
-            <option value="Namibe">Namibe</option>
-            <option value="Outra Província">Outra Província</option>
-          </select>
-        </div>
-        <input type="text" id="checkoutAddress" placeholder="Bairro / Ponto de Referência *" class="w-full border rounded-lg px-2.5 py-2 text-xs focus:outline-none focus:border-black" />
-
-        <button onclick="sendOrderWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-lg text-sm flex items-center justify-center gap-2 shadow">
-          <i class="fa-brands fa-whatsapp text-lg"></i> Finalizar Pedido no WhatsApp
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL PLAYER DE VÍDEO EXPANDIDO -->
-  <div id="videoModal" class="fixed inset-0 bg-black/90 z-50 hidden flex flex-col items-center justify-center p-3">
-    <div class="w-full max-w-lg flex justify-end mb-2">
-      <button onclick="closeVideoModal()" class="text-white bg-white/20 w-9 h-9 rounded-full flex items-center justify-center">
-        <i class="fa-solid fa-xmark text-lg"></i>
-      </button>
-    </div>
-    <div id="videoPlayerFrame" class="w-full max-w-lg aspect-[9/16] max-h-[75vh] bg-black rounded-xl overflow-hidden shadow-2xl"></div>
-  </div>
-
-  <script>
-    // ==========================================
-    // ESTADO E CONFIGURAÇÃO DO SISTEMA
-    // ==========================================
-    const DEFAULT_DATA = {
-      settings: {
-        siteName: "HeraCommerce",
-        logoUrl: "",
-        textColor: "#111827",
-        whatsapp: "244900000000",
-        email: "contacto@heracommerce.ao",
-        footerText: "Entregas rápidas em Luanda e envio para todas as províncias.",
-        couponDiscountPercent: 10,
-        adminPin: "1234",
+    /* BARRA FIXA DE COMPRA NO FUNDO */
+    .bottom-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+      border-top: 1px solid #e5e7eb; padding: 8px 12px; z-index: 40;
+    }
+    .bottom-bar-inner { max-width: 600px; margin: 0 auto; display: flex; gap: 10px; align-items: center; }
+    .btn-wa-small {
+      border: 1.5px solid #16a34a; color: #16a34a; background: #fff; text-decoration: none;
+      padding: 8px 14px; border-radius: 8px; font-size: 11px; font-weight: 800;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .btn-add-cart {
